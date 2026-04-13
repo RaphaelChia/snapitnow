@@ -1,10 +1,10 @@
 import { auth } from "@/auth"
+import { listHostSessions } from "@/lib/db/queries/sessions"
+import type { Metadata } from "next"
+import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 import { Dashboard } from "./dashboard"
-import { Landing } from "./landing"
-import { listHostSessions } from "@/lib/db/queries/sessions"
-import { cookies } from "next/headers"
-import type { Metadata } from "next"
+import { Landing3 } from "./landing3"
 
 export const metadata: Metadata = {
   title: "Wedding Disposable Camera Experience",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   const session = await auth()
 
-  if (!session?.user) return <Landing />
+  if (!session?.user) return <Landing3 />
 
   const cookieStore = await cookies()
   const pendingReferralCode = cookieStore.get("pending_referral_code")?.value
